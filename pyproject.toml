@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "merge-traps"
+dynamic = ["version"]
+description = "Catch merges that look safe and are not: closing keywords, skipped gates, late pushes and stale branches"
+authors = [{name = "Cortia"}]
+keywords = ["github", "pull-request", "ci", "github-actions", "code-review"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+
+[project.urls]
+Homepage = "https://cortia.dev"
+Repository = "https://github.com/CortiaHQ/merge-traps"
+Issues = "https://github.com/CortiaHQ/merge-traps/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+merge-traps = "merge_traps.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = {attr = "merge_traps.__version__"}
